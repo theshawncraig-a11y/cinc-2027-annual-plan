@@ -302,6 +302,16 @@ button.spx-cos:hover,button.spx-cos:focus-visible{box-shadow:0 10px 28px #101828
 .ovp .pillar .rng{display:block;font-size:clamp(8.5px,.8cqw,12px);font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#08748f;margin-bottom:clamp(7px,1cqw,16px)}
 .ovp .pillar .desc{flex:1;margin:0;border-top:1px solid #e6edf0;padding-top:clamp(6px,.8cqw,12px);font-size:clamp(12px,1cqw,15px);line-height:1.5;color:#34495a}
 @media print{.ovp .go{display:none}}
+/* ---------- Sales by source: a twelve-month table ---------- */
+.src-t{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:clamp(10px,1.4cqw,23px);color:var(--blue-black);border-radius:var(--radius);overflow:hidden;box-shadow:0 3px 10px #10182814}
+.src-t col.c0{width:15%}
+.src-t th,.src-t td{padding:clamp(4px,.9cqw,15px) clamp(1px,.3cqw,6px);text-align:center;white-space:nowrap}
+.src-t th{background:var(--blue-black);color:white;font-weight:700;font-size:clamp(9px,1.2cqw,19px)}
+.src-t th:first-child,.src-t td:first-child{text-align:left;padding-left:clamp(6px,.9cqw,14px)}
+.src-t tbody tr:nth-child(odd) td{background:#eaf2f6}
+.src-t tbody tr:nth-child(even) td{background:#f6f9fb}
+.src-t td.t{font-weight:700}
+.src-t tbody tr.gt td{background:var(--blue-black);color:white;font-weight:700}
 /* ---------- Cost of sale by channel: two-plan table, spend banner, footnote ---------- */
 .cos{display:flex;flex-direction:column;gap:clamp(6px,.9cqw,14px);width:100%;min-height:0}
 .cos-t{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:clamp(11.5px,1.6cqw,26px);color:var(--blue-black);box-shadow:0 3px 10px #10182814;border-radius:var(--radius);overflow:hidden}
@@ -1302,6 +1312,63 @@ function overviewContent() {
   const strip = '<button type="button" class="spx-cos" onclick="goTo(' + as.start + ')"><span class="tt"><b>' + esc(a.title) + '</b></span><span class="go">View details →</span></button>';
   return '<div class="spx ovp"><div class="pillars">' + cards + '</div>' + strip + '</div>';
 }
+// ---- Sales by source: 2026 actuals + forecast, and the 2027 plans at 1,200 and 800 sales ----
+const SRC_ROWS_1200 = [
+  ['Organic', [21, 18, 25, 8, 11, 13, 10, 2, 9, 11, 10, 10], 148, '12.3%'],
+  ['Partner/referral', [35, 23, 29, 24, 26, 19, 16, 35, 30, 24, 25, 25], 311, '25.9%'],
+  ['FNF', [0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 1, 0], 5, '0.4%'],
+  ['Paid', [71, 66, 80, 47, 59, 62, 50, 73, 57, 37, 44, 45], 691, '57.6%'],
+  ['Outbound', [5, 3, 12, 1, 1, 1, 5, 4, 5, 2, 3, 3], 45, '3.8%']
+];
+const SRC_TOTAL_1200 = ['Gross Sales', [132, 110, 146, 80, 97, 95, 81, 115, 103, 75, 83, 83], '1,200', '100.0%'];
+const srcActuals = {
+  year: '26', forecastFrom: 10, rows: SRC_ROWS_1200, total: SRC_TOTAL_1200,
+  banner: ['1,200 gross sales', '1,034 actual + 166 forecast'],
+  note: 'Source: 2026 actuals + forecast table (Finance Method); Nov–Dec estimated.',
+  notes: [
+    '“This is 2026 by source. January through October are actuals, and November and December are forecast at 83 sales a month. That gives 1,200 gross sales for the year: 1,034 actual plus 166 forecast.”',
+    '“Paid is 57.6% of sales at 691, partner and referral is 25.9% at 311, organic is 12.3% at 148, outbound is 3.8% at 45, and FNF is 0.4% at 5.”',
+    'November and December are estimates from the Finance Method forecast.'
+  ]
+};
+const src1200 = {
+  year: '27', rows: SRC_ROWS_1200, total: SRC_TOTAL_1200,
+  banner: ['1,200 gross sales', '2026 channel mix maintained'],
+  note: 'Source: 2026 actuals + forecast table; channel mix and seasonality retained, subject to whole-sale rounding.',
+  link: { id: 'src800', label: 'Impact detail' },
+  notes: [
+    '“This is the 2027 plan at 1,200 sales. It keeps the 2026 channel mix and seasonality, so the monthly shape and the share by source stay the same as this year.”',
+    'Counts are subject to whole-sale rounding.',
+    'If the conversation turns to a lower sales volume, the faint “Impact detail” link at the right end of the footnote line opens the 800-sales version. Back or Esc returns here.'
+  ]
+};
+const src800 = {
+  year: '27',
+  rows: [
+    ['Organic', [14, 12, 17, 5, 7, 9, 7, 1, 6, 7, 7, 7], 99, '12.4%'],
+    ['Partner/referral', [23, 16, 19, 16, 17, 13, 11, 23, 20, 16, 17, 16], 207, '25.9%'],
+    ['FNF', [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0], 3, '0.4%'],
+    ['Paid', [48, 44, 53, 31, 40, 41, 33, 49, 38, 25, 29, 30], 461, '57.6%'],
+    ['Outbound', [3, 2, 8, 1, 1, 0, 3, 3, 4, 1, 2, 2], 30, '3.8%']
+  ],
+  total: ['Gross Sales', [88, 74, 97, 53, 65, 63, 54, 77, 69, 50, 55, 55], '800', '100.0%'],
+  banner: ['800 gross sales', '33.3% below base plan'],
+  note: 'Source: 2026 actuals + forecast table; channel mix and seasonality retained, subject to whole-sale rounding.',
+  notes: [
+    '“This is the 2027 plan at 800 sales, which is 33.3% below the 1,200-sales base plan. It keeps the same 2026 channel mix and seasonality, so every source scales down together.”',
+    'Counts are subject to whole-sale rounding.'
+  ]
+};
+const SRC_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function srcTableContent(d) {
+  const head = '<th>Sales source</th>' + SRC_MONTHS.map((m, i) => '<th>' + m + '-' + d.year + (d.forecastFrom !== undefined && i >= d.forecastFrom ? '*' : '') + '</th>').join('') + '<th>Total</th><th>Mix</th>';
+  const cells = (r, bold) => '<td>' + esc(r[0]) + '</td>' + r[1].map(v => '<td>' + v + '</td>').join('') + '<td class="t">' + r[2] + '</td><td class="t">' + esc(r[3]) + '</td>';
+  const body = d.rows.map(r => '<tr>' + cells(r) + '</tr>').join('') + '<tr class="gt">' + cells(d.total) + '</tr>';
+  const quiet = d.link ? '<button type="button" class="alt-link light" onclick="jumpToHidden(\'' + d.link.id + '\')" aria-label="Open the ' + esc(d.link.label.toLowerCase()) + ' slide">' + esc(d.link.label) + '</button>' : '';
+  return '<div class="cos"><table class="src-t"><colgroup><col class="c0">' + '<col>'.repeat(14) + '</colgroup><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table>' +
+    '<div class="cos-banner"><span>' + esc(d.banner[0]) + '</span> | <span>' + esc(d.banner[1]) + '</span></div>' +
+    '<div class="cos-note"><span>' + esc(d.note) + '</span>' + quiet + '</div></div>';
+}
 // ---- Cost reduction, hidden impact slide: deeper cuts and what they would cost in growth and service ----
 const altPlan = {
   cards: [
@@ -1514,10 +1581,16 @@ const pages = [
     content: () => costDetailContent(costDetail), notes: costDetail.notes },
   { type: 'slide', chapter: '01 / Cost Reduction · The case', title: 'Sales volume is falling as acquisition costs rise', subtitle: 'Monthly total sales  |  July 2025 – December 2026',
     content: () => salesTrendContent(salesTrend), notes: salesTrend.notes },
+  { type: 'slide', chapter: '02 / Why Strategy Changed · Sales by source', title: '2026 sales by source | Actuals + forecast', subtitle: 'Jan–Oct actuals  |  Nov–Dec forecast of 83 sales per month',
+    content: () => srcTableContent(srcActuals), notes: srcActuals.notes },
   { type: 'slide', chapter: '01 / Cost Reduction · Cost of sale', title: 'Cost of sale by acquisition channel', subtitle: '1,200 sales plan  |  Annual channel economics',
     content: () => cosPlanContent(cosPlan, true, { id: 'cos', label: 'Impact detail' }), notes: cosPlanNotes1200 },
   { type: 'slide', hiddenSlide: 'cos', hiddenLabel: 'Impact detail', chapter: '04 / Sales Plan · Impact detail', title: 'Cost of sale by acquisition channel', subtitle: 'Two sales-volume scenarios  |  Annual channel economics',
     content: () => cosPlanContent(cosPlan), notes: cosPlan.notes },
+  { type: 'slide', chapter: '04 / Sales Plan · Sales by source', title: '2027 sales by source | 1,200-sales plan', subtitle: 'Base scenario  |  1,200 sales  •  2026 channel mix and seasonality',
+    content: () => srcTableContent(src1200), notes: src1200.notes },
+  { type: 'slide', hiddenSlide: 'src800', hiddenLabel: 'Impact detail', chapter: '04 / Sales Plan · Impact detail', title: '2027 sales by source | 800-sales plan', subtitle: '800 sales  |  2026 channel mix and seasonality',
+    content: () => srcTableContent(src800), notes: src800.notes },
   { type: 'slide', chapter: '01 / Cost Reduction · Sales', title: 'Shifting Sales investment away from our high-churn segment, allowing for a reduction', subtitle: 'Solo agents on month-to-month plans churn the most, so we are focusing our marketing more on teams.',
     content: () => costSalesContent(costSales), notes: costSales.notes },
   { type: 'slide', chapter: '02 / Why Strategy Changed · In Person Strategies', title: 'Why we are investing in In Person Strategies', subtitle: 'Where our audience is, and what early live training does for teams.',
@@ -1566,9 +1639,9 @@ flywheel.stages.forEach((st, i) => {
 // Each slide belongs to a part (see overviewParts). Slides listed under 'unplaced' sit at the end until they are given a home.
 const PARTS = {
   1: ['DIVIDER:1', 'Cutting $2.4M, investing $500K in Events & T&E', 'Where the $2.4M comes from'],
-  2: ['DIVIDER:2', 'Sales volume is falling as acquisition costs rise', 'Shifting Sales investment away from our high-churn segment, allowing for a reduction', 'Right-sizing Client Services to match a smaller client base'],
+  2: ['DIVIDER:2', 'Sales volume is falling as acquisition costs rise', '2026 sales by source | Actuals + forecast', 'Shifting Sales investment away from our high-churn segment, allowing for a reduction', 'Right-sizing Client Services to match a smaller client base'],
   3: ['DIVIDER:3', 'Why we are investing in In Person Strategies', 'Event Strategy: Our $500,000 Investment At Work', '2027 Training: 53 Sessions That Set Clients Up to Convert'],
-  4: ['DIVIDER:4', 'Cost of sale by acquisition channel', 'Sales Plan'],
+  4: ['DIVIDER:4', 'Cost of sale by acquisition channel', '2027 sales by source | 1,200-sales plan', 'Sales Plan'],
   5: ['DIVIDER:5', 'Appendix']
 };
 const NESTED = {}; // group key -> its slides, reached from a hub page (Sales Plan, Appendix) rather than the main flow
