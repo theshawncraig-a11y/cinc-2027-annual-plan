@@ -313,22 +313,16 @@ button.spx-cos:hover,button.spx-cos:focus-visible{box-shadow:0 10px 28px #101828
 .src-t tbody tr:nth-child(even) td{background:#f6f9fb}
 .src-t td.t{font-weight:700}
 .src-t tbody tr.gt td{background:var(--blue-black);color:white;font-weight:700}
-/* ---------- Shared by the sales-by-source slides: wrapper, spend banner, footnote ---------- */
-.cos{display:flex;flex-direction:column;gap:clamp(6px,.9cqw,14px);width:100%;min-height:0}
-.cos-banner{background:var(--blue-10);border:1px solid var(--blue-20);border-radius:var(--radius);padding:clamp(6px,1cqw,16px) clamp(12px,1.6cqw,26px);font-size:clamp(12px,1.6cqw,26px);font-weight:700;color:#08748f;box-shadow:0 3px 10px #10182812;white-space:pre-wrap}
-.cos-banner span{color:var(--cinc-blue);margin:0 .15em}
-.cos-note .lnks{display:flex;gap:clamp(10px,1.4cqw,22px);white-space:nowrap;flex-shrink:0}
-.cos-note{font-size:clamp(8.5px,.85cqw,13px);color:var(--ink-muted);padding-left:clamp(4px,.8cqw,12px);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-@media(max-width:700px){.cos-banner{white-space:normal}}
-/* 2026 actuals: the monthly table plus the resource plan */
-.src-actuals .src-table-scroll{flex-shrink:0;overflow-x:auto;border-radius:var(--radius);box-shadow:0 3px 10px #10182814}
-.src-actuals .src-table-scroll:focus-visible{outline:2px solid #08748f;outline-offset:2px}
-.src-actuals .src-t{overflow:visible;border-radius:0;box-shadow:none;font-size:clamp(10px,1.25cqw,20px)}
-.src-actuals .src-t col.c0{width:18%}
-.src-actuals .src-t th,.src-actuals .src-t td{padding-block:clamp(3px,.57cqw,9px);border-right:1px solid #ffffffa6;border-bottom:1px solid white}
-.src-actuals .src-t th{font-size:clamp(9px,1.1cqw,17px)}
-.src-actuals .src-t tbody tr:nth-child(even) td{background:#f9fbfc}
-.src-actuals .src-t tbody tr.gt td{background:#08748f}
+/* Sales by source: the monthly table plus the resource plan */
+.src-sales{display:flex;flex-direction:column;gap:clamp(6px,.9cqw,14px);width:100%;min-height:0}
+.src-table-scroll{flex-shrink:0;overflow-x:auto;border-radius:var(--radius);box-shadow:0 3px 10px #10182814}
+.src-table-scroll:focus-visible{outline:2px solid #08748f;outline-offset:2px}
+.src-sales .src-t{overflow:visible;border-radius:0;box-shadow:none;font-size:clamp(10px,1.25cqw,20px)}
+.src-sales .src-t col.c0{width:18%}
+.src-sales .src-t th,.src-sales .src-t td{padding-block:clamp(3px,.57cqw,9px);border-right:1px solid #ffffffa6;border-bottom:1px solid white}
+.src-sales .src-t th{font-size:clamp(9px,1.1cqw,17px)}
+.src-sales .src-t tbody tr:nth-child(even) td{background:#f9fbfc}
+.src-sales .src-t tbody tr.gt td{background:#08748f}
 .src-scroll-hint{display:none}
 .src-resources{display:flex;flex-direction:column;gap:clamp(5px,.62cqw,10px)}
 .src-resources h2,.src-staffing h3{margin:0;color:#08748f;font-weight:700}
@@ -341,23 +335,31 @@ button.spx-cos:hover,button.spx-cos:focus-visible{box-shadow:0 10px 28px #101828
 .src-staffing{grid-template-columns:5fr 7fr;padding-top:clamp(2px,.42cqw,7px)}
 .src-staffing h3{font-size:clamp(12px,1.25cqw,20px)}
 .src-staffing p{margin-top:clamp(2px,.36cqw,6px);font-size:clamp(11px,1.16cqw,18px);line-height:1.28;color:var(--blue-black)}
+.src-detail-links{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:clamp(6px,1cqw,16px)}
+.src-detail-links .alt-link{font-size:clamp(11px,.95cqw,14px);padding:4px 6px}
 @media screen and (min-width:701px) and (max-width:950px), screen and (min-width:701px) and (max-height:650px){
-  .deck:has(.src-actuals){align-items:safe center}
-  .sheet:has(.src-actuals){aspect-ratio:auto}
+  .deck:has(.src-sales){align-items:safe center}
+  .sheet:has(.src-sales){aspect-ratio:auto}
+}
+@media screen and (min-width:701px) and (max-width:1120px), screen and (min-width:701px) and (max-height:690px){
+  .deck:has(.src-detail-links){align-items:safe center}
+  .sheet:has(.src-detail-links){aspect-ratio:auto}
 }
 @media screen and (max-width:700px){
   .src-scroll-hint{display:block;font-size:12px}
-  .src-actuals .src-t{min-width:820px;font-size:12px}
-  .src-actuals .src-t th,.src-actuals .src-t td{padding-block:5px}
-  .src-actuals .src-t th{font-size:10px}
-  .src-actuals .src-t th:first-child,.src-actuals .src-t td:first-child{position:sticky;left:0;z-index:1}
+  .src-sales .src-t{min-width:820px;font-size:12px}
+  .src-sales .src-t th,.src-sales .src-t td{padding-block:5px}
+  .src-sales .src-t th{font-size:10px}
+  .src-sales .src-t th:first-child,.src-sales .src-t td:first-child{position:sticky;left:0;z-index:1}
   .src-staffing{grid-template-columns:1fr}
   .src-staffing p{font-size:13px}
+  .src-detail-links .alt-link{min-height:40px}
 }
+@media print{.src-detail-links{display:none}}
 /* the quiet link to the hidden impact-detail slide: faint until hovered or focused, never printed */
 .alt-link{order:3;margin-left:auto;font:inherit;font-size:clamp(9px,.8cqw,12px);letter-spacing:.6px;color:#ffffff6e;background:none;border:0;padding:2px 4px;cursor:pointer;border-radius:4px}
 .alt-link:hover,.alt-link:focus-visible{color:#4fc6e8;text-decoration:underline;outline:none}
-.alt-link.light{order:0;margin-left:0;color:#9bb0ba}
+.alt-link.light{order:0;margin-left:0;color:var(--ink-muted)}
 .alt-link.light:hover,.alt-link.light:focus-visible{color:#08748f}
 .alt-link.light:focus-visible{box-shadow:0 0 0 2px #08748f}
 .alt-link:focus-visible{box-shadow:0 0 0 2px #4fc6e8}
@@ -1289,13 +1291,12 @@ function overviewContent() {
   return '<div class="spx ovp"><div class="pillars">' + cards + '</div>' + strip + '</div>';
 }
 // ---- Sales by source: 2026 actuals + forecast, and the 2027 plans at 1200, 800 and 1500 sales (as shown on the finance slides) ----
-const SRC_NOTE = 'Source: Budget Data, Sheet1 rows 35–43 (Finance Method). All non-organic sources grouped as Paid; other categories not separately attributed. Nov–Dec estimated.';
-const SRC_PARTNER = 'Partner/referral and Events';
+const SRC_PARTNER = 'Partner/referral & events';
 const srcActuals = {
   year: '26', forecastFrom: 10,
   rows: [
     ['Organic', [21, 18, 25, 8, 11, 13, 10, 2, 9, 11, 10, 10], 148, '12%'],
-    ['Partner/referral & events', [35, 23, 29, 24, 26, 19, 16, 35, 30, 24, 25, 25], 311, '26%'],
+    [SRC_PARTNER, [35, 23, 29, 24, 26, 19, 16, 35, 30, 24, 25, 25], 311, '26%'],
     ['FNF', [0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 1, 0], 5, '0%'],
     ['Paid', [71, 66, 80, 47, 59, 62, 50, 73, 57, 37, 44, 45], 691, '58%'],
     ['Outbound', [5, 3, 12, 1, 1, 1, 5, 4, 5, 2, 3, 3], 45, '4%']
@@ -1325,12 +1326,20 @@ const src1200 = {
     ['Outbound', [10, 10, 10, 5, 5, 5, 5, 10, 10, 10, 5, 5], 85, '7%']
   ],
   total: ['Gross Sales', [120, 110, 125, 85, 95, 90, 85, 110, 110, 110, 80, 80], '1,200', '100%'],
-  banner: '1200 gross sales forecast', note: SRC_NOTE,
+  resources: [
+    ['Ad spend', '$3.1M'],
+    ['Total marketing', '$3.3M'],
+    ['Total headcount', '85']
+  ],
+  staffing: [
+    ['Sales & Marketing | 27', '10 AEs · 6 BDRs · 5 SDRs · 3 marketers · 3 managers'],
+    ['Service | 58', '13 AMs · 8 frontline · 5 IMs · 4 onboarding · 13 trainers · 4 ops · 4 recovery · 7 managers']
+  ],
   links: [{ id: 'src800', label: 'Impact detail' }, { id: 'src1500', label: 'Growth detail' }],
   notes: [
-    '“This is the 2027 plan at 1200 gross sales, by source.”',
-    'All non-organic sources are grouped as Paid, and other categories are not separately attributed.',
-    'If the conversation turns to other volumes, the faint “Impact detail” link opens the 800-sales plan, and “Growth detail” opens the 1500-sales plan, both at the right end of the footnote line. Back or Esc returns here.'
+    'The 1,200-sales plan holds sales flat versus 2026 and reduces ad spend by $1.2M. Total headcount is 85.',
+    'The reference lists Paid at 510 and Outbound at 85. Their monthly figures sum to 505 and 90, respectively.',
+    'Impact detail opens the 800-sales plan. Growth detail opens the 1,500-sales plan. Back or Esc returns here.'
   ]
 };
 const src800 = {
@@ -1343,10 +1352,18 @@ const src800 = {
     ['Outbound', [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], 60, '8%']
   ],
   total: ['Gross Sales', [80, 70, 75, 60, 65, 60, 60, 75, 75, 80, 50, 50], '800', '100%'],
-  banner: '800 gross sales forecast', note: SRC_NOTE,
+  resources: [
+    ['Ad spend', '$1.9M'],
+    ['Total marketing', '$2.1M'],
+    ['Total headcount', '75']
+  ],
+  staffing: [
+    ['Sales & Marketing | 23', '9 AEs · 4 BDRs · 4 SDRs · 3 marketers · 3 managers'],
+    ['Service | 52', '11 AMs · 6 frontline · 4 IMs · 4 onboarding · 13 trainers · 4 ops · 4 recovery · 6 managers']
+  ],
   notes: [
-    '“This is the 2027 plan at 800 gross sales, by source.”',
-    'All non-organic sources are grouped as Paid, and other categories are not separately attributed.'
+    'The 800-sales plan projects 33% fewer sales than 2026 and a $2.4M reduction in ad spend. Total headcount is 75.',
+    'The reference lists 90 Organic and 370 Partner/referral & events sales. Their monthly figures sum to 100 and 375, respectively. December’s sources sum to 60 versus 50 in Gross Sales. The displayed annual source totals add up to 795 versus the 800 plan.'
   ]
 };
 const src1500 = {
@@ -1359,10 +1376,18 @@ const src1500 = {
     ['Outbound', [15, 15, 15, 10, 10, 10, 10, 15, 15, 15, 10, 10], 135, '9%']
   ],
   total: ['Gross Sales', [120, 110, 125, 85, 95, 90, 85, 110, 110, 110, 80, 80], '1,500', '100%'],
-  banner: '1500 gross sales forecast', note: SRC_NOTE,
+  resources: [
+    ['Ad spend', '$4.3M'],
+    ['Total marketing', '$4.5M'],
+    ['Total headcount', '95']
+  ],
+  staffing: [
+    ['Sales & Marketing | 30', '11 AEs · 7 BDRs · 6 SDRs · 3 marketers · 3 managers'],
+    ['Service | 65', '15 AMs · 11 frontline · 5 IMs · 5 onboarding · 13 trainers · 4 ops · 4 recovery · 8 managers']
+  ],
   notes: [
-    '“This is the 2027 plan at 1500 gross sales, by source, if spend stays flat over 2026.”',
-    'All non-organic sources are grouped as Paid, and other categories are not separately attributed.'
+    'The 1,500-sales plan targets 25% sales growth with ad spend flat versus 2026. Total headcount is 95.',
+    'The monthly Gross Sales figures in the reference add up to 1,200 versus the 1,500 annual target. The monthly figures across sales sources sum to 1,515, including 150 Outbound versus the displayed Outbound total of 135.'
   ]
 };
 const SRC_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -1372,17 +1397,13 @@ function salesSourceTable(d) {
   const body = d.rows.map(r => '<tr>' + cells(r) + '</tr>').join('') + '<tr class="gt">' + cells(d.total) + '</tr>';
   return '<table class="src-t"><colgroup><col class="c0">' + '<col>'.repeat(14) + '</colgroup><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table>';
 }
-function srcActualsContent(d) {
+function srcSalesContent(d) {
   const metrics = d.resources.map(([label, value]) => '<div class="src-metric"><dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd></div>').join('');
   const staffing = d.staffing.map(([name, roles]) => '<div><h3>' + esc(name) + '</h3><p>' + esc(roles) + '</p></div>').join('');
-  return '<div class="cos src-actuals"><p class="src-scroll-hint">Scroll the table to see all months</p><div class="src-table-scroll" role="region" aria-label="Monthly sales by source" tabindex="0">' + salesSourceTable(d) + '</div>' +
-    '<section class="src-resources"><h2>Resource plan</h2><dl class="src-metrics">' + metrics + '</dl><div class="src-staffing">' + staffing + '</div></section></div>';
-}
-function srcTableContent(d) {
   const links = (d.links || []).map(l => '<button type="button" class="alt-link light" onclick="jumpToHidden(\'' + l.id + '\')" aria-label="Open the ' + esc(l.label.toLowerCase()) + ' slide">' + esc(l.label) + '</button>').join('');
-  return '<div class="cos">' + salesSourceTable(d) +
-    '<div class="cos-banner"><span>' + esc(d.banner) + '</span></div>' +
-    '<div class="cos-note"><span>' + esc(d.note) + '</span>' + (links ? '<span class="lnks">' + links + '</span>' : '') + '</div></div>';
+  return '<div class="src-sales"><p class="src-scroll-hint">Scroll the table to see all months</p><div class="src-table-scroll" role="region" aria-label="Monthly sales by source" tabindex="0">' + salesSourceTable(d) + '</div>' +
+    '<section class="src-resources"><h2>Resource plan</h2><dl class="src-metrics">' + metrics + '</dl><div class="src-staffing">' + staffing + '</div></section>' +
+    (links ? '<div class="src-detail-links">' + links + '</div>' : '') + '</div>';
 }
 // ---- Cost reduction, hidden impact slide: deeper cuts and what they would cost in growth and service ----
 const altPlan = {
@@ -1590,6 +1611,7 @@ function tomFerryContent(tf) {
 
 // ======================= PAGES =======================
 const costPlanOrderTitle = 'Cutting $2.4M, investing $500K in Events & T&E';
+const salesPlanOrderTitle = '2027 sales by source | 1200-sales plan';
 const pages = [
   { type: 'cover', title: '2027', titleLight: 'Annual Plan', subtitle: 'Strategy, priorities, and investments for the year ahead' },
   { type: 'slide', toc: true, chapter: 'Overview', title: 'Cutting cost, changing strategy, and investing to grow', subtitle: 'Four parts to the plan, with supporting detail in the appendix. Select any part to jump to it.',
@@ -1602,13 +1624,13 @@ const pages = [
   { type: 'slide', chapter: '01 / Cost Reduction · The case', title: 'Sales volume is falling as acquisition costs rise', subtitle: 'Monthly total sales  |  July 2025 – December 2026',
     content: () => salesTrendContent(salesTrend), notes: salesTrend.notes },
   { type: 'slide', chapter: '02 / Why Strategy Changed · Sales by source', title: '2026 sales by source | Actuals + forecast', subtitle: 'Jan–Oct actuals  •  Nov–Dec forecast: 83 sales/month',
-    content: () => srcActualsContent(srcActuals), notes: srcActuals.notes },
-  { type: 'slide', chapter: '04 / Sales Plan · Sales by source', title: '2027 sales by source | 1200-sales plan', subtitle: '',
-    content: () => srcTableContent(src1200), notes: src1200.notes },
-  { type: 'slide', hiddenSlide: 'src800', hiddenLabel: 'Impact detail', chapter: '04 / Sales Plan · Impact detail', title: '2027 sales by source | 800-sales plan', subtitle: '',
-    content: () => srcTableContent(src800), notes: src800.notes },
-  { type: 'slide', hiddenSlide: 'src1500', hiddenLabel: 'Growth detail', chapter: '04 / Sales Plan · Growth detail', title: '2027 sales by source | 1500-sales plan', subtitle: 'If Spend Stays Flat over 2026',
-    content: () => srcTableContent(src1500), notes: src1500.notes },
+    content: () => srcSalesContent(srcActuals), notes: srcActuals.notes },
+  { type: 'slide', chapter: '04 / Sales Plan · Sales by source', title: '2027 sales by source | 1,200-sales plan', orderTitle: salesPlanOrderTitle, subtitle: 'Flat sales vs. 2026  •  $1.2M ad spend reduction',
+    content: () => srcSalesContent(src1200), notes: src1200.notes },
+  { type: 'slide', hiddenSlide: 'src800', hiddenLabel: 'Impact detail', chapter: '04 / Sales Plan · Impact detail', title: '2027 sales by source | 800-sales plan', subtitle: '33% fewer sales vs. 2026  •  $2.4M ad spend reduction',
+    content: () => srcSalesContent(src800), notes: src800.notes },
+  { type: 'slide', hiddenSlide: 'src1500', hiddenLabel: 'Growth detail', chapter: '04 / Sales Plan · Growth detail', title: '2027 sales by source | 1,500-sales plan', subtitle: 'Flat ad spend vs. 2026  •  25% sales growth target',
+    content: () => srcSalesContent(src1500), notes: src1500.notes },
   { type: 'slide', chapter: '01 / Cost Reduction · Sales', title: 'Shifting Sales investment away from our high-churn segment, allowing for a reduction', subtitle: 'Solo agents on month-to-month plans churn the most, so we are focusing our marketing more on teams.',
     content: () => costSalesContent(costSales), notes: costSales.notes },
   { type: 'slide', chapter: '02 / Why Strategy Changed · In Person Strategies', title: 'Why we are investing in In Person Strategies', subtitle: 'Where our audience is, and what early live training does for teams.',
@@ -1659,7 +1681,7 @@ const PARTS = {
   1: ['DIVIDER:1', costPlanOrderTitle, 'Where the $2.4M comes from'],
   2: ['DIVIDER:2', 'Sales volume is falling as acquisition costs rise', 'Shifting Sales investment away from our high-churn segment, allowing for a reduction', 'Right-sizing Client Services to match a smaller client base'],
   3: ['DIVIDER:3', 'Why we are investing in In Person Strategies', 'Event Strategy: Our $500,000 Investment At Work', '2027 Training: 53 Sessions That Set Clients Up to Convert'],
-  4: ['DIVIDER:4', '2026 sales by source | Actuals + forecast', '2027 sales by source | 1200-sales plan', 'Sales Plan'],
+  4: ['DIVIDER:4', '2026 sales by source | Actuals + forecast', salesPlanOrderTitle, 'Sales Plan'],
   5: ['DIVIDER:5', 'Appendix']
 };
 const NESTED = {}; // group key -> its slides, reached from a hub page (Sales Plan, Appendix) rather than the main flow
