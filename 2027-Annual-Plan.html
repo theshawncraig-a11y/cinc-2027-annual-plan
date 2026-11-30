@@ -350,8 +350,8 @@ button.spx-cos:hover,button.spx-cos:focus-visible{box-shadow:0 10px 28px #101828
 .src-detail-links{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:clamp(6px,1cqw,16px)}
 .src-detail-links .alt-link{font-size:clamp(11px,.95cqw,14px);padding:4px 6px}
 @media screen and (min-width:701px) and (max-width:950px), screen and (min-width:701px) and (max-height:650px){
-  .deck:has(.src-sales){align-items:safe center}
-  .sheet:has(.src-sales){aspect-ratio:auto}
+  .deck:has(.src-sales,.st){align-items:safe center}
+  .sheet:has(.src-sales,.st){aspect-ratio:auto}
 }
 @media screen and (min-width:701px) and (max-width:1120px), screen and (min-width:701px) and (max-height:690px){
   .deck:has(.src-detail-links){align-items:safe center}
@@ -387,23 +387,28 @@ button.spx-cos:hover,button.spx-cos:focus-visible{box-shadow:0 10px 28px #101828
 .alt-stat .big{font-size:clamp(20px,3cqw,50px);font-weight:700;letter-spacing:-1px;line-height:1.05}
 .alt-stat .txt{font-size:clamp(11px,1.35cqw,22px);color:#dfe7ec;margin-top:clamp(1px,.3cqw,5px)}
 @media(max-width:700px){.alt-cards{grid-template-columns:1fr}.alt-bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* ---------- Sales trend: monthly bars, three stat cards, source note ---------- */
+/* ---------- Sales trend: annual bars, three stat cards, source note ---------- */
 .st{display:flex;flex-direction:column;gap:clamp(8px,1.1cqw,18px);width:100%;min-height:0}
-.st-chart{flex:1;min-height:clamp(96px,14cqw,230px);display:grid;grid-template-rows:1fr auto auto;gap:clamp(2px,.4cqw,6px)}
-.st-bars{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:clamp(3px,.6cqw,10px);min-height:0}
-.st-cell{position:relative;min-height:0}
-.st-cell .bar{position:absolute;left:6%;right:6%;bottom:0;height:calc(var(--p) * (100% - 1.7em));background:var(--cinc-blue);border-radius:2px 2px 0 0}
-.st-cell.fc .bar{background:#9bdcef}
-.st-cell .v{position:absolute;left:-10%;right:-10%;text-align:center;bottom:calc(var(--p) * (100% - 1.7em) + 3px);font-size:clamp(10px,1.05cqw,17px);font-weight:700;color:var(--blue-black);line-height:1.2}
-.st-labels{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:clamp(3px,.6cqw,10px);border-top:1px solid var(--rule);padding-top:clamp(2px,.35cqw,6px)}
-.st-labels span{text-align:center;font-size:clamp(9px,.95cqw,15px);color:var(--ink-body)}
-.st-years{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:clamp(3px,.6cqw,10px)}
-.st-years span{font-size:clamp(9px,.9cqw,14px);font-weight:700;color:var(--ink-muted);letter-spacing:.4px}
+.st-chart{flex:1;min-height:clamp(120px,15cqw,230px);display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.st-cell{display:grid;grid-template-rows:1fr auto;min-height:0}
+.st-plot{position:relative;grid-area:1/1;min-height:0;font-size:clamp(11px,1.24cqw,20px)}
+.st-cell .bar{position:absolute;left:16%;right:16%;bottom:0;height:calc(var(--p) * (100% - 1.7em));background:var(--cinc-blue);border-radius:3px 3px 0 0}
+.st-cell.latest .bar{background:#08748f}
+.st-cell .v{position:absolute;inset-inline:0;text-align:center;bottom:calc(var(--p) * (100% - 1.7em) + 4px);font-weight:700;color:var(--blue-black);line-height:1.2}
+.st-cell .year{grid-area:2/1;text-align:center;border-top:1px solid var(--rule);padding-top:clamp(4px,.48cqw,8px);font-size:clamp(11px,1.05cqw,17px);font-weight:700;color:var(--ink-body)}
+.st-cell.latest .year{color:#08748f}
 .st-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6cqw,26px);flex-shrink:0}
 .st-stat{background:var(--blue-10);border:1px solid var(--blue-20);border-radius:var(--radius);padding:clamp(7px,1cqw,16px) clamp(12px,1.5cqw,24px);box-shadow:0 2px 8px #10182812}
 .st-stat .big{font-size:clamp(22px,3.1cqw,52px);font-weight:700;letter-spacing:-1.2px;line-height:1.05;color:var(--cinc-blue)}
 .st-stat .txt{font-size:clamp(11px,1.3cqw,21px);color:var(--blue-black);margin-top:clamp(1px,.3cqw,5px)}
 .st-src{font-size:clamp(8px,.78cqw,12px);line-height:1.4;color:var(--ink-muted);flex-shrink:0}
+@media screen and (max-width:700px){
+  .st-chart{min-height:clamp(155px,46vw,255px)}
+  .st-stats{gap:6px}
+  .st-stat{padding-inline:7px}
+  .st-stat .big{font-size:clamp(19px,5.4vw,26px);letter-spacing:-.5px}
+  .st-src{font-size:10px}
+}
 /* Two-column variant of the same layout */
 .cd.three.two .cd-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
 /* Long headline words need a smaller display size so they stay on one line */
@@ -1459,36 +1464,38 @@ function altPlanContent(a) {
   const stats = a.stats.map(x => '<div class="alt-stat"><div class="big">' + esc(x.big) + '</div><div class="txt">' + esc(x.text) + '</div></div>').join('');
   return '<div class="alt"><div class="alt-cards">' + cards + '</div><div class="alt-ftes">' + esc(a.ftes) + '</div><div class="alt-bar">' + stats + '</div></div>';
 }
-// ---- Cost reduction, the case: monthly total sales falling as acquisition costs rise ----
+// ---- Cost reduction, the case: annual sales falling as acquisition costs rise ----
+const annualSales = [
+  ['2020', 1488], ['2021', 1758], ['2022', 1574], ['2023', 1779],
+  ['2024', 1618], ['2025', 1676], ['2026', 1120]
+];
+const salesCountFormat = new Intl.NumberFormat('en-US');
+const [[previousSalesYear, previousSales], [latestSalesYear, latestSales]] = annualSales.slice(-2);
+const salesDecline = ((1 - latestSales / previousSales) * 100).toFixed(1);
 const salesTrend = {
-  months: [
-    ['Jul', 141], ['Aug', 123], ['Sep', 141], ['Oct', 121], ['Nov', 110], ['Dec', 132],
-    ['Jan', 132], ['Feb', 110], ['Mar', 146], ['Apr', 80], ['May', 97], ['Jun', 95],
-    ['Jul', 81], ['Aug', 115], ['Sep', 103], ['Oct', 75], ['Nov*', 83, true], ['Dec*', 83, true]
-  ],
-  years: [ ['2025', 6], ['2026', 12] ],
+  years: annualSales,
   stats: [
-    { big: '−27.9%', text: 'Full-year sales: 1,664 → 1,200*' },
+    { big: '−' + salesDecline + '%', text: previousSalesYear + ' to ' + latestSalesYear + ' sales' },
     { big: '+19.7%', text: 'Paid cost per sale: $4,116 → $4,925' },
     { big: '~3×', text: 'Solo churn vs. team platforms' }
   ],
   source: [
-    'Source: Budget Data, Sheet1 rows 9, 14, 28, 57. Paid cost per sale: Jan–Oct YoY, weighted gross spend / paid deals.',
-    '*Nov–Dec forecast: 83 sales/month; solo churn ratio supplied by management, not in workbook.'
+    'Paid cost per sale source: Budget Data, Sheet1. Jan–Oct year over year, weighted gross spend divided by paid deals. Solo churn ratio supplied by management.'
   ],
   notes: [
-    '“Monthly sales have come down. We closed 1,664 sales in 2025 and forecast 1,200 for 2026, down 27.9%. At the same time, our paid cost per sale rose 19.7%, from $4,116 to $4,925, comparing January through October year over year.”',
+    '“Sales fell from ' + salesCountFormat.format(previousSales) + ' in ' + previousSalesYear + ' to ' + salesCountFormat.format(latestSales) + ' in ' + latestSalesYear + ', a decline of ' + salesDecline + '%. Paid cost per sale rose 19.7%, from $4,116 to $4,925, comparing January through October year over year.”',
     '“Solo agents churn at about three times the rate of team platforms, which is why we are moving marketing investment toward teams.”',
-    'November and December are forecast at 83 sales a month, shown in the lighter bars. The solo churn ratio is a management figure and is not in the budget workbook.'
+    'This chart uses the supplied annual sales figures. Slide 15 shows the separate 2026 sales-by-source forecast of 1,200.'
   ]
 };
 function salesTrendContent(t) {
-  const max = Math.max(...t.months.map(m => m[1]));
-  const cells = t.months.map(m => '<div class="st-cell' + (m[2] ? ' fc' : '') + '" style="--p:' + (m[1] / max).toFixed(4) + '"><span class="v">' + m[1] + '</span><span class="bar"></span></div>').join('');
-  const labels = t.months.map(m => '<span>' + esc(m[0]) + '</span>').join('');
-  const years = t.years.map(y => '<span style="grid-column:span ' + y[1] + '">' + esc(y[0]) + '</span>').join('');
+  const max = Math.max(...t.years.map(([, sales]) => sales));
+  const cells = t.years.map(([year, sales], index) =>
+    '<div role="listitem" class="st-cell' + (index === t.years.length - 1 ? ' latest' : '') + '" style="--p:' + (sales / max).toFixed(4) + '">' +
+    '<span class="year">' + esc(year) + '</span><div class="st-plot"><span class="v">' + salesCountFormat.format(sales) + '</span><span class="bar" aria-hidden="true"></span></div></div>'
+  ).join('');
   const stats = t.stats.map(x => '<div class="st-stat"><div class="big">' + esc(x.big) + '</div><div class="txt">' + esc(x.text) + '</div></div>').join('');
-  return '<div class="st"><div class="st-chart"><div class="st-bars">' + cells + '</div><div class="st-labels">' + labels + '</div><div class="st-years">' + years + '</div></div>' +
+  return '<div class="st"><div class="st-chart" role="list" aria-label="Annual sales">' + cells + '</div>' +
     '<div class="st-stats">' + stats + '</div><div class="st-src">' + t.source.map(x => '<div>' + esc(x) + '</div>').join('') + '</div></div>';
 }
 // ---- Why we are investing in In Person Strategies: where our audience is, and what early live training does ----
@@ -1650,7 +1657,7 @@ const pages = [
     content: () => costContent(costPlan), notes: costPlan.notes },
   { type: 'slide', chapter: '01 / Cost Reduction · The detail', title: 'Where the $2.4M comes from', subtitle: 'Ad spend and headcount each contribute $1.2M.',
     content: () => costDetailContent(costDetail), notes: costDetail.notes },
-  { type: 'slide', chapter: '01 / Cost Reduction · The case', title: 'Sales volume is falling as acquisition costs rise', subtitle: 'Monthly total sales  |  July 2025 – December 2026',
+  { type: 'slide', chapter: '01 / Cost Reduction · The case', title: 'Sales volume is falling as acquisition costs rise', subtitle: 'Annual sales  |  2020–2026',
     content: () => salesTrendContent(salesTrend), notes: salesTrend.notes },
   { type: 'slide', chapter: '02 / Why Strategy Changed · Sales by source', title: '2026 sales by source | Actuals + forecast', subtitle: 'Jan–Oct actuals  •  Nov–Dec forecast: 83 sales/month',
     content: () => srcSalesContent(srcActuals), notes: srcActuals.notes },
