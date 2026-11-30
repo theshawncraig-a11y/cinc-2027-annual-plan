@@ -335,10 +335,10 @@ button.spx-cos:hover,button.spx-cos:focus-visible{box-shadow:0 10px 28px #101828
 .alt-card .ttl{font-size:clamp(13.5px,1.75cqw,28px);font-weight:700;line-height:1.25;color:var(--blue-black)}
 .alt-card p{margin:clamp(3px,.6cqw,10px) 0 0;font-size:clamp(12px,1.5cqw,24px);line-height:1.4;color:var(--ink-body)}
 .alt-ftes{white-space:pre-wrap;font-size:clamp(12px,1.6cqw,26px);font-weight:700;color:var(--blue-black);flex-shrink:0}
-.alt-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2cqw,36px);background:var(--blue-black);color:white;border-radius:var(--radius);padding:clamp(9px,1.4cqw,24px) clamp(14px,1.8cqw,30px);box-shadow:0 8px 24px #10182833;flex-shrink:0}
+.alt-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2cqw,36px);background:var(--blue-black);color:white;border-radius:var(--radius);padding:clamp(9px,1.4cqw,24px) clamp(14px,1.8cqw,30px);box-shadow:0 8px 24px #10182833;flex-shrink:0}
 .alt-stat .big{font-size:clamp(20px,3cqw,50px);font-weight:700;letter-spacing:-1px;line-height:1.05}
 .alt-stat .txt{font-size:clamp(11px,1.35cqw,22px);color:#dfe7ec;margin-top:clamp(1px,.3cqw,5px)}
-@media(max-width:700px){.alt-cards,.alt-bar{grid-template-columns:1fr}}
+@media(max-width:700px){.alt-cards{grid-template-columns:1fr}.alt-bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* ---------- Sales trend: monthly bars, three stat cards, source note ---------- */
 .st{display:flex;flex-direction:column;gap:clamp(8px,1.1cqw,18px);width:100%;min-height:0}
 .st-chart{flex:1;min-height:clamp(96px,14cqw,230px);display:grid;grid-template-rows:1fr auto auto;gap:clamp(2px,.4cqw,6px)}
@@ -368,6 +368,8 @@ button.spx-cos:hover,button.spx-cos:focus-visible{box-shadow:0 10px 28px #101828
 .cd.three.nobars .cd-col li:before{top:.95em}
 .cd.three.nobars.roomy .cd-col{gap:clamp(8px,1.1cqw,20px)}
 .cd.three.nobars.roomy .cd-head .big{font-size:clamp(40px,5.8cqw,94px)}
+.cd.three.nobars .cd-head .big.ratio{font-size:clamp(28px,3.65cqw,60px);letter-spacing:-.04em}
+@media(min-width:701px){.cd.three.nobars .cd-head .big.ratio{line-height:clamp(38px,5.51cqw,89.3px)}}
 .cd.three.nobars.roomy .cd-head .ttl{font-size:clamp(15px,1.9cqw,30px)}
 .cd.three.nobars.roomy .cd-col li{font-size:clamp(12.5px,1.56cqw,25px);padding:clamp(4px,.7cqw,12px) 0 clamp(4px,.7cqw,12px) 20px}
 
@@ -1195,11 +1197,8 @@ function costDetailContent(c) {
 // ---- Cost reduction, Client Services: why the client services headcount adjusts ----
 const costService = {
   columns: [
-    { big: '~700', title: 'fewer clients entering 2027',
-      bullets: [
-        'We started 2026 with about 2,700 clients and will start 2027 with about 2,000.',
-        'We have been lowering headcount through the year as the client base has come down.'
-      ],
+    { big: '150:1 → 175:1', ratio: true, title: 'Clients per advisor',
+      bullets: ['Each advisor will carry 25 more clients under the 2027 plan.'],
       bars: [] },
     { big: '7', title: 'fewer client services heads',
       bullets: [
@@ -1214,11 +1213,10 @@ const costService = {
       ],
       bars: [] }
   ],
-  bottomLine: 'Fewer clients, a leaner team, and support focused where it matters most.',
+  bottomLine: 'Advisors will prioritize teams and first-year clients.',
   notes: [
     '“We started 2026 with about 2,700 clients and will start 2027 with about 2,000. We have been lowering client services headcount through the year, and we are at 56 today across implementation, onboarding, client advisors, and frontline. We are taking that to 49, seven fewer, through targeted cuts from January 2027 through April 2027.”',
-    '“Headcount comes down about 12% while the client base comes down about 26%, so the question is what each client advisor carries. Client advisors go from 14 to 12, which on a base of about 2,000 clients is about 167 clients per client advisor, compared with about 143 at 14 advisors. We are moving to a lighter-touch support model for solo-agent clients, who churn the most, and putting advisor time on teams and first-year clients where churn risk is highest.”',
-    'Client counts are approximate. The clients-per-client-advisor figures are simple division of about 2,000 clients by 14 and by 12, so they assume every client is spread evenly across advisors.'
+    '“Under the 2027 plan, each client advisor moves from 150 clients today to 175. We are moving to a lighter-touch support model for solo agents so advisors can prioritize teams and first-year clients.”'
   ]
 };
 
@@ -1347,12 +1345,13 @@ const altPlan = {
   stats: [
     { big: '$2.4M', text: 'Additional cost reduction' },
     { big: '−$4M ARR', text: '400 fewer gross sales units' },
-    { big: '~1,700', text: 'Ending platforms (~300 fewer)' }
+    { big: '~1,700', text: 'Ending platforms (~300 fewer)' },
+    { big: '200:1', text: 'Account load' }
   ],
   notes: [
     '“This shows the impact of cutting deeper than the plan we are recommending. It adds another $1.2M of ad spend reduction and $1.2M of headcount reduction, $2.4M in total, which is 20 more FTEs.”',
     '“Cutting paid advertising to that level means we miss significant opportunity and hurt future growth and short-term organic deals. Fewer sales FTEs reduce outbound output, and fewer service FTEs degrade service and extend response times. FTEs would go from 106 in 2025 to 96 in 2026 and 76 in 2027.”',
-    '“The impact is about $4M less ARR from 400 fewer gross sales units, and we would end the year with about 1,700 platforms, roughly 300 fewer.”'
+    '“The impact is about $4M less ARR from 400 fewer gross sales units, and we would end the year with about 1,700 platforms, roughly 300 fewer. Client advisors would carry 200 accounts each.”'
   ]
 };
 function altPlanContent(a) {
@@ -1450,7 +1449,7 @@ const costSales = {
 function costSalesContent(c) {
   const cols = c.columns.map(col => {
     const bars = (col.bars || []).map(b => '<div class="cd-bar' + (b[3] ? ' now' : '') + '"><span>' + esc(b[0]) + '</span><span class="track"><span class="fill" style="width:' + (b[1] / col.barMax * 100).toFixed(1) + '%"></span></span><span class="v">' + esc(b[2]) + '</span></div>').join('');
-    return '<div class="cd-col"><div class="cd-head"><span class="big">' + esc(col.big) + '</span><span class="ttl">' + esc(col.title) + '</span></div>' +
+    return '<div class="cd-col"><div class="cd-head"><span class="big' + (col.ratio ? ' ratio' : '') + '">' + esc(col.big) + '</span><span class="ttl">' + esc(col.title) + '</span></div>' +
       '<ul>' + col.bullets.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
       (col.bars && col.bars.length ? '<div class="cd-bars"><div class="lab">' + esc(col.barsLabel) + '</div>' + bars + '</div>' : '') + '</div>';
   }).join('');
@@ -1559,7 +1558,7 @@ const pages = [
     content: () => costSalesContent(costSales), notes: costSales.notes },
   { type: 'slide', chapter: '02 / Why Strategy Changed · In Person Strategies', title: 'Why we are investing in In Person Strategies', subtitle: 'Where our audience is, and what early live training does for teams.',
     content: () => costSalesContent(eventsWhy), notes: eventsWhy.notes },
-  { type: 'slide', chapter: '01 / Cost Reduction · Client Services', title: 'Right-sizing Client Services to match a smaller client base', subtitle: 'About 700 fewer clients and a lighter-touch model for solo agents allow 7 fewer heads.',
+  { type: 'slide', chapter: '01 / Cost Reduction · Client Services', title: 'Right-sizing Client Services to match a smaller client base', subtitle: 'Lighter-touch support for solo agents helps advisors manage larger caseloads.',
     content: () => costSalesContent(costService), notes: costService.notes },
   { type: 'slide', hiddenSlide: 'impact', hiddenLabel: 'Impact detail', chapter: '02 / Why Strategy Changed · Impact detail', title: 'Additional cost reductions', subtitle: 'Impact on growth and service',
     content: () => altPlanContent(altPlan), notes: altPlan.notes },
