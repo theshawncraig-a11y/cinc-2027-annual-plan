@@ -1535,12 +1535,13 @@ function tomFerryContent(tf) {
 }
 
 // ======================= PAGES =======================
+const costPlanOrderTitle = 'Cutting $2.4M, investing $500K in Events & T&E';
 const pages = [
   { type: 'cover', title: '2027', titleLight: 'Annual Plan', subtitle: 'Strategy, priorities, and investments for the year ahead' },
   { type: 'slide', toc: true, chapter: 'Overview', title: 'Cutting cost, changing strategy, and investing to grow', subtitle: 'Four parts to the plan, with supporting detail in the appendix. Select any part to jump to it.',
     content: () => overviewContent() },
   // ---- Cost Reduction section ----
-  { type: 'slide', chapter: '01 / Cost Reduction', title: 'Cutting $2.4M, investing $500K in Events & T&E', subtitle: 'The $2.4M comes from headcount and marketing spend. $500K goes into events, travel, and entertainment.',
+  { type: 'slide', chapter: '01 / Cost Reduction', title: costPlanOrderTitle + ' ($1.9M)', orderTitle: costPlanOrderTitle, subtitle: 'The $2.4M comes from headcount and marketing spend. $500K goes into events, travel, and entertainment.',
     content: () => costContent(costPlan), notes: costPlan.notes },
   { type: 'slide', chapter: '01 / Cost Reduction · The detail', title: 'Where the $2.4M comes from', subtitle: 'Ad spend and headcount each contribute $1.2M.',
     content: () => costDetailContent(costDetail), notes: costDetail.notes },
@@ -1601,7 +1602,7 @@ flywheel.stages.forEach((st, i) => {
 // ---- The five parts of the plan, and the deck's order ----
 // Each slide belongs to a part (see overviewParts). Slides listed under 'unplaced' sit at the end until they are given a home.
 const PARTS = {
-  1: ['DIVIDER:1', 'Cutting $2.4M, investing $500K in Events & T&E', 'Where the $2.4M comes from'],
+  1: ['DIVIDER:1', costPlanOrderTitle, 'Where the $2.4M comes from'],
   2: ['DIVIDER:2', 'Sales volume is falling as acquisition costs rise', 'Shifting Sales investment away from our high-churn segment, allowing for a reduction', 'Right-sizing Client Services to match a smaller client base'],
   3: ['DIVIDER:3', 'Why we are investing in In Person Strategies', 'Event Strategy: Our $500,000 Investment At Work', '2027 Training: 53 Sessions That Set Clients Up to Convert'],
   4: ['DIVIDER:4', '2026 sales by source | Actuals + forecast', '2027 sales by source | 1200-sales plan', 'Sales Plan'],
@@ -1613,7 +1614,7 @@ const HIDDEN = {}; // hidden slides by id: each is reached only from a quiet lin
 const OPENING = ['2027 Annual Plan', 'Cutting cost, changing strategy, and investing to grow'];
 const UNPLACED = [];
 {
-  const nameOf = p => p.divKey || (p.title || '') + (p.titleLight ? ' ' + p.titleLight : '');
+  const nameOf = p => p.divKey || (p.orderTitle ?? p.title ?? '') + (p.titleLight ? ' ' + p.titleLight : '');
   // one transition slide at the start of each part
   overviewParts.forEach((x, i) => pages.push({ type: 'divider', divKey: 'DIVIDER:' + (i + 1), title: x.num, titleLight: x.title, subtitle: x.desc }));
   // transition slides inside the Appendix
@@ -1652,7 +1653,7 @@ const flywheelPages = flywheelStart.map(i => pages[i]);
 const pageKeys = new Map();
 (function () {
   const seen = {};
-  DEFAULT_ORDER.forEach(p => { let k = (p.chapter || '').replace(/^\d+ \/ /, '') + '|' + (p.title || ''); seen[k] = (seen[k] || 0) + 1; if (seen[k] > 1) k += '#' + seen[k]; pageKeys.set(p, k); });
+  DEFAULT_ORDER.forEach(p => { let k = (p.chapter || '').replace(/^\d+ \/ /, '') + '|' + (p.orderTitle ?? p.title ?? ''); seen[k] = (seen[k] || 0) + 1; if (seen[k] > 1) k += '#' + seen[k]; pageKeys.set(p, k); });
 })();
 function savedOrder() { try { const v = JSON.parse(localStorage.getItem(ORDER_KEY)); return Array.isArray(v) ? v : null; } catch (e) { return null; } }
 function applyOrder(keys) {
