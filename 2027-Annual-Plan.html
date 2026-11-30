@@ -323,6 +323,18 @@ button.spx-cos:hover,button.spx-cos:focus-visible{box-shadow:0 10px 28px #101828
 .src-sales .src-t th{font-size:clamp(9px,1.1cqw,17px)}
 .src-sales .src-t tbody tr:nth-child(even) td{background:#f9fbfc}
 .src-sales .src-t tbody tr.gt td{background:#08748f}
+.src-comparison{display:flex;flex-direction:column;justify-content:center;width:100%}
+.src-comparison .src-t col.c0{width:25%}
+.src-comparison .src-t th,.src-comparison .src-t td{padding:clamp(7px,1.18cqw,19px) clamp(4px,.9cqw,14px);border-right:1px solid white;border-bottom:1px solid white}
+.src-comparison .src-t th{font-size:inherit;white-space:normal}
+.src-comparison .src-t tbody th{color:var(--blue-black)}
+.src-comparison .src-t tbody tr:nth-child(odd) :is(th,td){background:var(--blue-10)}
+.src-comparison .src-t tbody tr:nth-child(even) :is(th,td){background:#f9fbfc}
+@media screen and (max-width:700px){
+  .src-comparison{justify-content:flex-start;padding-top:8px}
+  .src-comparison .src-t{font-size:clamp(12px,3.5cqw,15px)}
+  .src-comparison .src-t col.c0{width:28%}
+}
 .src-scroll-hint{display:none}
 .src-resources{display:flex;flex-direction:column;gap:clamp(5px,.62cqw,10px)}
 .src-resources h2,.src-staffing h3{margin:0;color:#08748f;font-weight:700}
@@ -1308,8 +1320,8 @@ const srcActuals = {
     ['Total headcount', '95']
   ],
   staffing: [
-    ['Sales & Marketing | 31', '12 AEs · 6 BDRs · 6 SDRs · 3 marketers · 4 managers'],
-    ['Service | 64', '15 AMs · 11 frontline · 5 IMs · 5 onboarding · 13 trainers · 3 ops · 4 recovery · 8 managers']
+    ['Sales & Marketing', 31, '12 AEs · 6 BDRs · 6 SDRs · 3 marketers · 4 managers'],
+    ['Service', 64, '15 AMs · 11 frontline · 5 IMs · 5 onboarding · 13 trainers · 3 ops · 4 recovery · 8 managers']
   ],
   notes: [
     '“This is 2026 by source. January through October are actuals, and November and December are forecast at 83 sales a month. That gives 1,200 gross sales for the year: 1,034 actual plus 166 forecast.”',
@@ -1332,8 +1344,8 @@ const src1200 = {
     ['Total headcount', '85']
   ],
   staffing: [
-    ['Sales & Marketing | 27', '10 AEs · 6 BDRs · 5 SDRs · 3 marketers · 3 managers'],
-    ['Service | 58', '13 AMs · 8 frontline · 5 IMs · 4 onboarding · 13 trainers · 4 ops · 4 recovery · 7 managers']
+    ['Sales & Marketing', 27, '10 AEs · 6 BDRs · 5 SDRs · 3 marketers · 3 managers'],
+    ['Service', 58, '13 AMs · 8 frontline · 5 IMs · 4 onboarding · 13 trainers · 4 ops · 4 recovery · 7 managers']
   ],
   links: [{ id: 'src800', label: 'Impact detail' }, { id: 'src1500', label: 'Growth detail' }],
   notes: [
@@ -1358,8 +1370,8 @@ const src800 = {
     ['Total headcount', '75']
   ],
   staffing: [
-    ['Sales & Marketing | 23', '9 AEs · 4 BDRs · 4 SDRs · 3 marketers · 3 managers'],
-    ['Service | 52', '11 AMs · 6 frontline · 4 IMs · 4 onboarding · 13 trainers · 4 ops · 4 recovery · 6 managers']
+    ['Sales & Marketing', 23, '9 AEs · 4 BDRs · 4 SDRs · 3 marketers · 3 managers'],
+    ['Service', 52, '11 AMs · 6 frontline · 4 IMs · 4 onboarding · 13 trainers · 4 ops · 4 recovery · 6 managers']
   ],
   notes: [
     'The 800-sales plan projects 33% fewer sales than 2026 and a $2.4M reduction in ad spend. Total headcount is 75.',
@@ -1382,8 +1394,8 @@ const src1500 = {
     ['Total headcount', '95']
   ],
   staffing: [
-    ['Sales & Marketing | 30', '11 AEs · 7 BDRs · 6 SDRs · 3 marketers · 3 managers'],
-    ['Service | 65', '15 AMs · 11 frontline · 5 IMs · 5 onboarding · 13 trainers · 4 ops · 4 recovery · 8 managers']
+    ['Sales & Marketing', 30, '11 AEs · 7 BDRs · 6 SDRs · 3 marketers · 3 managers'],
+    ['Service', 65, '15 AMs · 11 frontline · 5 IMs · 5 onboarding · 13 trainers · 4 ops · 4 recovery · 8 managers']
   ],
   notes: [
     'The 1,500-sales plan targets 25% sales growth with ad spend flat versus 2026. Total headcount is 95.',
@@ -1399,11 +1411,27 @@ function salesSourceTable(d) {
 }
 function srcSalesContent(d) {
   const metrics = d.resources.map(([label, value]) => '<div class="src-metric"><dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd></div>').join('');
-  const staffing = d.staffing.map(([name, roles]) => '<div><h3>' + esc(name) + '</h3><p>' + esc(roles) + '</p></div>').join('');
+  const staffing = d.staffing.map(([name, count, roles]) => '<div><h3>' + esc(name) + ' | ' + count + '</h3><p>' + esc(roles) + '</p></div>').join('');
   const links = (d.links || []).map(l => '<button type="button" class="alt-link light" onclick="jumpToHidden(\'' + l.id + '\')" aria-label="Open the ' + esc(l.label.toLowerCase()) + ' slide">' + esc(l.label) + '</button>').join('');
   return '<div class="src-sales"><p class="src-scroll-hint">Scroll the table to see all months</p><div class="src-table-scroll" role="region" aria-label="Monthly sales by source" tabindex="0">' + salesSourceTable(d) + '</div>' +
     '<section class="src-resources"><h2>Resource plan</h2><dl class="src-metrics">' + metrics + '</dl><div class="src-staffing">' + staffing + '</div></section>' +
     (links ? '<div class="src-detail-links">' + links + '</div>' : '') + '</div>';
+}
+function resourceComparisonContent() {
+  const scenarios = [
+    ['2026 baseline', srcActuals],
+    ['2027 · 1,500', src1500],
+    ['2027 · 1,200', src1200],
+    ['2027 · 800', src800]
+  ];
+  const headings = scenarios.map(([label]) => '<th scope="col">' + esc(label) + '</th>').join('');
+  const metrics = scenarios.map(([, plan]) => [...plan.resources, ...plan.staffing]);
+  const rows = metrics[0].map(([label], index) => {
+    const values = metrics.map(plan => '<td>' + esc(plan[index][1]) + '</td>').join('');
+    return '<tr><th scope="row">' + esc(label) + '</th>' + values + '</tr>';
+  }).join('');
+  return '<div class="src-comparison"><table class="src-t" aria-label="Resource allocation by sales scenario">' +
+    '<colgroup><col class="c0"><col span="4"></colgroup><thead><tr><th scope="col">Metric</th>' + headings + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
 }
 // ---- Cost reduction, hidden impact slide: deeper cuts and what they would cost in growth and service ----
 const altPlan = {
@@ -1612,6 +1640,7 @@ function tomFerryContent(tf) {
 // ======================= PAGES =======================
 const costPlanOrderTitle = 'Cutting $2.4M, investing $500K in Events & T&E';
 const salesPlanOrderTitle = '2027 sales by source | 1200-sales plan';
+const resourceComparisonTitle = 'Resource allocation | Scenario comparison';
 const pages = [
   { type: 'cover', title: '2027', titleLight: 'Annual Plan', subtitle: 'Strategy, priorities, and investments for the year ahead' },
   { type: 'slide', toc: true, chapter: 'Overview', title: 'Cutting cost, changing strategy, and investing to grow', subtitle: 'Four parts to the plan, with supporting detail in the appendix. Select any part to jump to it.',
@@ -1627,6 +1656,8 @@ const pages = [
     content: () => srcSalesContent(srcActuals), notes: srcActuals.notes },
   { type: 'slide', chapter: '04 / Sales Plan · Sales by source', title: '2027 sales by source | 1,200-sales plan', orderTitle: salesPlanOrderTitle, subtitle: 'Flat sales vs. 2026  •  $1.2M ad spend reduction',
     content: () => srcSalesContent(src1200), notes: src1200.notes },
+  { type: 'slide', chapter: '04 / Sales Plan · Resource allocation', title: resourceComparisonTitle, subtitle: 'Marketing investment and staffing by sales plan',
+    content: () => resourceComparisonContent() },
   { type: 'slide', hiddenSlide: 'src800', hiddenLabel: 'Impact detail', chapter: '04 / Sales Plan · Impact detail', title: '2027 sales by source | 800-sales plan', subtitle: '33% fewer sales vs. 2026  •  $2.4M ad spend reduction',
     content: () => srcSalesContent(src800), notes: src800.notes },
   { type: 'slide', hiddenSlide: 'src1500', hiddenLabel: 'Growth detail', chapter: '04 / Sales Plan · Growth detail', title: '2027 sales by source | 1,500-sales plan', subtitle: 'Flat ad spend vs. 2026  •  25% sales growth target',
@@ -1681,7 +1712,7 @@ const PARTS = {
   1: ['DIVIDER:1', costPlanOrderTitle, 'Where the $2.4M comes from'],
   2: ['DIVIDER:2', 'Sales volume is falling as acquisition costs rise', 'Shifting Sales investment away from our high-churn segment, allowing for a reduction', 'Right-sizing Client Services to match a smaller client base'],
   3: ['DIVIDER:3', 'Why we are investing in In Person Strategies', 'Event Strategy: Our $500,000 Investment At Work', '2027 Training: 53 Sessions That Set Clients Up to Convert'],
-  4: ['DIVIDER:4', '2026 sales by source | Actuals + forecast', salesPlanOrderTitle, 'Sales Plan'],
+  4: ['DIVIDER:4', '2026 sales by source | Actuals + forecast', salesPlanOrderTitle, resourceComparisonTitle, 'Sales Plan'],
   5: ['DIVIDER:5', 'Appendix']
 };
 const NESTED = {}; // group key -> its slides, reached from a hub page (Sales Plan, Appendix) rather than the main flow
