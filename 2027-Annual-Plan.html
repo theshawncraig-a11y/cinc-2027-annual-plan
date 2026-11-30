@@ -740,11 +740,12 @@ h1{font-size:var(--t-title);letter-spacing:-1.2px}
 const TODO = null;
 
 // ---- Tom Ferry: the numbers that change. Update here only. ----
+const tomFerryEdgeAttendance = 12;
 const tomFerry = {
   salesClosed: 19,
   salesGoal: 250,            // original partnership goal: 250 net-new CINC customers over 12 months
   edgeStops2026: 14,
-  edgeStops2027: 25,         // publicly listed Edge stops in 2026 (context for notes)
+  edgeStops2027: tomFerryEdgeAttendance, // planned CINC attendance in 2027
   edgeSponsorships2027: 'TBD', // number of 2027 Edge stops CINC will sponsor
   events: [
     { name: 'Success Summit', when: 'Aug 24–26, 2027 · Anaheim, CA', action: '<b>Premium booth placement</b> and a <b>speaking slot for Alvaro Erize</b>.' },
@@ -768,7 +769,7 @@ const tomFerry = {
   ],
   notes: [
     '“We’re at 19 sales against our original goal of 250. The flagship events give CINC visibility, and Edge gives Sales a reason to reach out in individual markets. That outreach is already underway. We’ll build on the relationships we started in Atlanta and use Tom’s endorsement, backed by his coaches, to reach the broader coaching client base.”',
-    'Context: Tom Ferry had 14 publicly listed Edge stops in 2026. The number of 2027 stops CINC will sponsor is still TBD.'
+    'Context: Tom Ferry had 14 publicly listed Edge stops in 2026. CINC plans to attend ' + tomFerryEdgeAttendance + ' stops in 2027. The lineup and sponsorships are still pending.'
   ]
 };
 
@@ -982,7 +983,7 @@ const costDetail = {
   ]
 };
 
-// ---- Event strategy: highlights by type. The full list (22 events, incl. Glover U) lives in events-calendar.html. ----
+// ---- Event strategy: highlights by type. The calendar includes candidate Edge stops. ----
 const eventStrategy = {
   calendarUrl: 'events-calendar.html',
   columns: [
@@ -995,13 +996,13 @@ const eventStrategy = {
     { count: 7, title: 'Industry events', items: [
       ['Inman Connect New York', 'Jan. 26–28'], ['LeadingRE LIMITLESS', 'Mar. 22–24'], ['HousingWire: The Gathering', 'Apr. 12–15'],
       ['Zillow Unlock', 'Oct. 25–28'], ['Blueprint Vegas', 'Oct. 26–28'] ], more: '2 more on the calendar' },
-    { count: 25, title: 'TF Regional Edge Events', items: [
-      ['Las Vegas', 'Mar. 12'], ['Portland', 'Mar. 17'], ['Reno', 'Mar. 19'], ['Phoenix', 'Apr. 21'], ['Dallas', 'Apr. 22'] ], more: '20 more on the calendar, 10 with dates TBD' }
+    { count: tomFerryEdgeAttendance, title: 'TF Regional Edge Events', items: [
+      ['Las Vegas', 'Mar. 12'], ['Portland', 'Mar. 17'], ['Reno', 'Mar. 19'], ['Phoenix', 'Apr. 21'], ['Dallas', 'Apr. 22'] ], note: 'Candidate stops. Final lineup pending.' }
   ],
   teamFocus: 'Teams are the focus at all of them. We meet teams where they are.',
   notes: [
-    '“Events are how we meet teams where they are. On the 2027 calendar we have five Tom Ferry events, eight brokerage events, seven industry events, and 25 Tom Ferry Regional Edge events: 15 with dates from March through June and 10 more in the third and fourth quarters with dates still to be announced. Teams are the focus at every one. The full lineup is linked at the bottom of the slide.”',
-    'Two scheduling overlaps from the first list: Feb. 19, where the InnerCircle Mastermind in Las Vegas overlaps with the first day of Keller Williams Family Reunion in Houston, and Oct. 26–28, where Zillow Unlock and Blueprint Vegas overlap in Las Vegas. With the Regional Edge stops added, Apr. 28 is a third: Regional Edge in Seattle overlaps with the last day of Glover U Live Unreal LeadUp in Dana Point.',
+    '“Events are how we meet teams where they are. The plan includes five Tom Ferry events, eight brokerage events, seven industry events, and ' + tomFerryEdgeAttendance + ' Tom Ferry Regional Edge events. We’ll finalize the Edge lineup from the candidate stops on the linked calendar. Teams are the focus at every event.”',
+    'Two scheduling overlaps from the first list: Feb. 19, where the InnerCircle Mastermind in Las Vegas overlaps with the first day of Keller Williams Family Reunion in Houston, and Oct. 26–28, where Zillow Unlock and Blueprint Vegas overlap in Las Vegas. If CINC selects the Apr. 28 Regional Edge stop in Seattle, it will overlap with the last day of Glover U Live Unreal LeadUp in Dana Point.',
     'Tentative events (on the calendar, not on the slide): Keller Williams Mega Camp (August), RISMedia CEO & Leadership Exchange (September), LPT Realty FALLCON (November). The calendar also lists two Glover U events and the Real RISE and Century 21 events not named on the slide.'
   ]
 };
@@ -1458,8 +1459,11 @@ function costSalesContent(c) {
   return '<div class="cd three' + (c.two ? ' two' : '') + (c.smallBig ? ' smallbig' : '') + (noBars ? ' nobars' + (textLen < 500 ? ' roomy' : '') : '') + '"><div class="cd-cols">' + cols + '</div><div class="bottomline">' + (c.hiddenLink ? '<button type="button" class="alt-link" onclick="jumpToHidden(\'' + c.hiddenLink.id + '\')" aria-label="Open the ' + esc(c.hiddenLink.label.toLowerCase()) + ' slide">' + esc(c.hiddenLink.label) + '</button>' : '') + '<span class="label">Bottom line</span><span>' + esc(c.bottomLine) + '</span></div></div>';
 }
 function eventStrategyContent(es) {
-  const cols = es.columns.map(c => '<div class="es-col"><div class="es-count">' + c.count + '</div><div class="es-title">' + esc(c.title) + '</div><ul>' +
-    c.items.map(x => '<li>' + esc(x[0]) + ' <span class="d">' + esc(x[1]) + '</span></li>').join('') + (c.more ? '<li class="more">+ ' + esc(c.more) + '</li>' : '') + '</ul></div>').join('');
+  const cols = es.columns.map(c => {
+    const note = c.more ? '+ ' + c.more : c.note;
+    return '<div class="es-col"><div class="es-count">' + c.count + '</div><div class="es-title">' + esc(c.title) + '</div><ul>' +
+      c.items.map(x => '<li>' + esc(x[0]) + ' <span class="d">' + esc(x[1]) + '</span></li>').join('') + (note ? '<li class="more">' + esc(note) + '</li>' : '') + '</ul></div>';
+  }).join('');
   return '<div class="es"><div class="es-cols">' + cols + '</div><div class="es-bar"><span class="label">Team focus</span><span class="txt">' + esc(es.teamFocus) + '</span>' +
     '<a class="es-link" href="' + es.calendarUrl + '" target="_blank" rel="noopener">View the full 2027 event calendar →</a></div></div>';
 }
@@ -1522,7 +1526,7 @@ function chipHtml(chip, keepSpace) { return chip ? '<span class="chip ' + chip[0
 function tomFerryContent(tf) {
   const edge = tf.events.map(ev => {
     const when = ev.name === 'Regional Edge events'
-      ? tf.edgeStops2027 + ' stops in 2027'
+      ? tf.edgeStops2027 + ' stops planned for 2027'
       : esc(ev.when);
     return '<div class="event"><div><div class="name">' + esc(ev.name) + '</div><div class="when">' + when + '</div></div><div class="do">' + ev.action + '</div></div>';
   }).join('');

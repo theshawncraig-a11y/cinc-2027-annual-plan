@@ -135,7 +135,7 @@ const CATS = {
   tom: { name: 'Tom Ferry', color: 'var(--c-tom)' },
   brokerage: { name: 'Brokerage', color: 'var(--c-brokerage)' },
   industry: { name: 'Industry', color: 'var(--c-industry)' },
-  edge: { name: 'TF Regional Edge Events', color: 'var(--c-edge)' },
+  edge: { name: 'TF Regional Edge candidates', color: 'var(--c-edge)' },
   other: { name: 'Other', color: 'var(--c-other)' }
 };
 // start/end are used to order events and detect overlaps. Month-only events are marked tentative.
@@ -176,7 +176,7 @@ const EVENTS = [
 const OVERLAPS = [
   'Feb. 19. The InnerCircle Mastermind in Las Vegas overlaps with the first day of Keller Williams Family Reunion in Houston.',
   'Oct. 26–28. Zillow Unlock and Blueprint Vegas overlap for three days in Las Vegas.',
-  'Apr. 28. TF Regional Edge in Seattle overlaps with the last day of Glover U Live Unreal LeadUp in Dana Point.'
+  'Apr. 28. The candidate TF Regional Edge stop in Seattle overlaps with the last day of Glover U Live Unreal LeadUp in Dana Point.'
 ];
 const overlapIds = new Set();
 EVENTS.forEach((a, i) => EVENTS.forEach((b, j) => { if (i < j && a.start && b.start && !a.tentative && !b.tentative && a.start <= b.end && b.start <= a.end && a.city.split(',')[0] !== b.city.split(',')[0]) { overlapIds.add(i); overlapIds.add(j); } }));
@@ -195,16 +195,16 @@ function row(e) {
     (e.details ? '<div class="det">' + esc(e.details) + '</div>' : '') + '</div><div class="loc">' + esc(where(e)) + '</div></div>';
 }
 function edgeRow(list) {
-  return '<div class="row edge"><span class="dot" style="background:' + CATS.edge.color + '"></span><span class="date"></span><div class="main"><div class="name">Regional Edge</div><div class="stops">' +
+  return '<div class="row edge"><span class="dot" style="background:' + CATS.edge.color + '"></span><span class="date"></span><div class="main"><div class="name">Regional Edge candidates</div><div class="stops">' +
     list.map(e => '<span class="stop"><b>' + esc(e.city) + '</b> ' + esc(e.label) + (overlapFlag(e) ? '<em>Overlap</em>' : '') + '</span>').join('') + '</div></div></div>';
 }
 function render() {
   const list = EVENTS.filter(e => filter === 'all' || e.cat === filter);
   const tbdAll = EVENTS.filter(e => e.tbd).length;
-  $('lead').textContent = EVENTS.length + ' events across ' + Object.keys(CATS).length + ' categories, by month. Tentative dates and locations are marked.' + (tbdAll ? ' ' + tbdAll + ' Regional Edge stops have dates to be announced.' : '');
+  $('lead').textContent = 'CINC plans to attend 12 Tom Ferry Regional Edge events in 2027. Candidate stops are listed below while the lineup is finalized. Tentative dates and locations are marked.' + (tbdAll ? ' ' + tbdAll + ' Edge candidates have dates to be announced.' : '');
   $('chips').innerHTML = [['all', 'All', EVENTS.length, null]].concat(Object.keys(CATS).map(k => [k, CATS[k].name, EVENTS.filter(e => e.cat === k).length, CATS[k].color]))
     .map(([k, name, n, color]) => '<button type="button" class="chip' + (filter === k ? ' on' : '') + '" data-f="' + k + '">' + (color ? '<i style="background:' + color + '"></i>' : '') + esc(name) + ' <span class="n">' + n + '</span></button>').join('');
-  $('showing').textContent = 'Showing ' + list.length + ' of ' + EVENTS.length + ' events';
+  $('showing').textContent = 'Showing ' + list.length + ' of ' + EVENTS.length + ' calendar entries';
   $('overlaps-sum').textContent = OVERLAPS.length + ' scheduling overlaps';
   $('overlaps-list').innerHTML = OVERLAPS.map(t => '<li>' + esc(t) + '</li>').join('');
   $('jump').innerHTML = MONTHS.map((m, i) => '<button type="button" data-m="' + i + '"' + (list.some(e => e.start && Number(e.start.slice(5, 7)) - 1 === i) ? '' : ' disabled') + '>' + SHORT[i] + '</button>').join('');
@@ -218,12 +218,12 @@ function render() {
   $('tbd-wrap').classList.toggle('hide', !tbd.length);
   $('tbd').innerHTML = ['Q3', 'Q4'].map(q => {
     const evs = tbd.filter(e => e.quarter === q);
-    return evs.length ? '<div class="tbdrow"><div><b>' + q + ' · date TBD</b><span class="c">' + evs.length + (evs.length === 1 ? ' stop' : ' stops') + '</span></div><div class="row edge" style="border:0;padding:0"><span class="dot" style="background:' + CATS.edge.color + '"></span><span class="date"></span><div class="main"><div class="name">Regional Edge</div><div class="stops">' +
+    return evs.length ? '<div class="tbdrow"><div><b>' + q + ' · date TBD</b><span class="c">' + evs.length + (evs.length === 1 ? ' stop' : ' stops') + '</span></div><div class="row edge" style="border:0;padding:0"><span class="dot" style="background:' + CATS.edge.color + '"></span><span class="date"></span><div class="main"><div class="name">Regional Edge candidates</div><div class="stops">' +
       evs.map(e => '<span class="stop"><b>' + esc(e.city) + '</b></span>').join('') + '</div></div></div></div>' : '';
   }).join('');
   $('view-cat').innerHTML = Object.keys(CATS).filter(k => filter === 'all' || filter === k).map(k => {
     const evs = EVENTS.filter(e => e.cat === k);
-    return '<section class="cat"><h3><i class="dot" style="background:' + CATS[k].color + '"></i>' + esc(CATS[k].name) + ' events<span>' + evs.length + ' events</span></h3><div class="tw"><table><thead><tr><th>2027 dates</th><th>Event</th><th>Location</th><th>Details</th></tr></thead><tbody>' +
+    return '<section class="cat"><h3><i class="dot" style="background:' + CATS[k].color + '"></i>' + esc(CATS[k].name) + (k === 'edge' ? '<span>' + evs.length + ' candidates' : ' events<span>' + evs.length + ' events') + '</span></h3><div class="tw"><table><thead><tr><th>2027 dates</th><th>Event</th><th>Location</th><th>Details</th></tr></thead><tbody>' +
       evs.map(e => '<tr><td class="dt">' + esc(e.label) + '</td><td class="nm">' + esc(e.name) + '</td><td>' + esc(where(e)) + '</td><td>' + esc(e.details || '—') + (e.tentative ? '<span class="badge">Tentative</span>' : '') + '</td></tr>').join('') + '</tbody></table></div></section>';
   }).join('');
   $('view-month').classList.toggle('hide', view !== 'month');
